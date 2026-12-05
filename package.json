@@ -1,0 +1,24 @@
+{
+  "name": "security-fp26",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/breannalanders1/database-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/breannalanders1/database-project/issues"
+  },
+  "homepage": "https://github.com/breannalanders1/database-project#readme",
+  "dependencies": {
+    "mysql2": "^3.24.6"
+  }
+}
