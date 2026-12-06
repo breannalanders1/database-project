@@ -1,0 +1,1 @@
+restrict bank account in artist info and salary in company 

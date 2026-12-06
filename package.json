@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/breannalanders1/database-project#readme",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "mysql2": "^3.24.6"
   }
 }
