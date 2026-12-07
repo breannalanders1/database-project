@@ -16,6 +16,11 @@ jobs:
         image: mysql:8.0
         ports:
           - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
         
     env:
       MYSQL_DATABASE: bcj_company_db
@@ -41,6 +46,10 @@ jobs:
           DB_USER: root
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
+          until mysqladmin ping -h "$DB_HOST" -P "$DB_PORT" --silent; do
+          echo "Waiting for MySQL..."
+          sleep 5
+          done
           mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" < sql_data/tables.sql
           mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" < sql_data/data.sql
           mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" < sql_data/users.sql
