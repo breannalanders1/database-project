@@ -53,10 +53,10 @@ jobs:
           DB_USER: root
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run:
-          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/db_data.sql  
-          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/db_perms.sql
-          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/db_tables.sql
-          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/db_users.sql
+          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/tables.sql 
+          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/data.sql
+          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/users.sql
+          mysql -h $DB_HOST -P $DB_PORT -u $DB_USER -p$DB_PASSWORD $DB_NAME < sql_data/perms.sql
         
       - name: Run tests for roles 
         run: npm test
