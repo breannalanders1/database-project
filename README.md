@@ -21,6 +21,7 @@ Security Policies and Implementations class project created to test BCJ Music Co
 ## Setup & Verification
 1. Configure local environment variables in `.env` following `.env.example` file (do not commit `.env` and put file in `.gitignore` )
 2. Apply database schema, data, and role/column grants in MySQL (`bcj_company_db`)
+   a) Run .sql scripts top-to-bottom by starting with tables -> data -> users -> perms
 3. Run `node testFile.js` to test allowed and denied actions
 
 ## GitHub Actions Secret Usage
