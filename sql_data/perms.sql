@@ -11,7 +11,7 @@ grant select, insert, update
 	on bcj_company_db.incident_reports to 'it_role';
 
 --  managing artist without access to bank info 
-grant select (staff_id, username, full_name, work_email, job_position), update (job_position)
+grant select (staff_id, username, full_name, work_email, job_position)
 	on bcj_company_db.bcj_company_staff to 'manager';
 grant select (artist_id, artist_name, age, email), insert, update (artist_name, age, email)
 	on bcj_company_db.artist_info to 'manager';
