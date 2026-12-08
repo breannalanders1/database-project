@@ -15,7 +15,7 @@ grant select (staff_id, username, full_name, work_email, job_position)
 	on bcj_company_db.bcj_company_staff to 'manager';
 grant select (artist_id, artist_name, age, email), insert, update (artist_name, age, email)
 	on bcj_company_db.artist_info to 'manager';
-grant select 
+grant select (contract_id, artist_id, artist_type, start_date)
 	on bcj_company_db.artist_contracts to 'manager';
 grant select, insert, update
 	on bcj_company_db.artist_releases to 'manager';

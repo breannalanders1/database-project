@@ -31,7 +31,7 @@ references artist_info(artist_id)
 create table if not exists artist_releases(
 release_id int auto_increment primary key,
 artist_id int not null,
-song_title varchar(100) not null,
+song_title varchar(100) not null, 
 release_date date not null,
 foreign key (artist_id) 
 references artist_info(artist_id)
